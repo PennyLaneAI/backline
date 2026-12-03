@@ -86,11 +86,17 @@ for irq in $(awk -F: -v nic="$NIC" -v bdf="$BDF" \
 done
 [ "$matched" -eq 0 ] && echo "  [warn] no NIC IRQs matched — check: grep -E '$NIC|mlx5' /proc/interrupts"
 
-# PCIe relaxed ordering off on the NIC. With it on, a ConnectX-7 on an EPYC host delivers about
-# 45% of requests to the polling core 60-100 ns late.
+# PCIe relaxed ordering on the NIC: off on an EPYC host, where it makes a ConnectX-7 deliver about
+# 45% of requests to the polling core 60-100 ns late; on elsewhere, as a GH200's NIC needs it to
+# write requests into GPU memory quickly.
 if [ -n "$BDF" ]; then
-    setpci -s "$BDF" CAP_EXP+8.w=0000:0010
-    echo "[rt_tune] relaxed ordering off on $BDF (DevCtl $(setpci -s "$BDF" CAP_EXP+8.w))"
+    if grep -q -m1 AuthenticAMD /proc/cpuinfo; then
+        setpci -s "$BDF" CAP_EXP+8.w=0000:0010
+        echo "[rt_tune] relaxed ordering off on $BDF (DevCtl $(setpci -s "$BDF" CAP_EXP+8.w))"
+    else
+        setpci -s "$BDF" CAP_EXP+8.w=0010:0010
+        echo "[rt_tune] relaxed ordering on for $BDF (DevCtl $(setpci -s "$BDF" CAP_EXP+8.w))"
+    fi
 fi
 
 # Unbound kernel workqueues on the housekeeping CPUs.
