@@ -18,7 +18,7 @@ Demo 5 builds the same decoder from Python instead.
 
 ``qec_code="steane"`` means the stabilizer measurements and the decode are inserted by the compiler.
 """
-import pennylane as qp
+import pennylane2 as qp
 
 from placement import REMOTE_CPU_CTRL, REMOTE_GPU_COPROC
 

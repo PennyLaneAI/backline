@@ -15,7 +15,7 @@ correction around it: extract the stabilizers, decode the syndrome, apply the co
 that is written here. It is the decode inside each of those rounds that becomes a transport round
 to the coprocessor.
 """
-import pennylane as qp
+import pennylane2 as qp
 
 from placement import STEANE_CPU_DECODER_LIB_PATH
 
