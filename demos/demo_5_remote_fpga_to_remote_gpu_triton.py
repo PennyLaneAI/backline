@@ -9,10 +9,10 @@ is shipped to the coprocessor host with the rest of its stack, and resolved ther
 the decoding rule is part of the program rather than part of the backend.
 """
 
-import pennylane as qp
+import pennylane2 as qp
 import triton
 import triton.language as tl
-from pennylane.backline import triton_decoder
+from pennylane2.backline import triton_decoder
 
 from placement import REMOTE_VPK_CTRL, REMOTE_VPK_GPU_COPROC
 

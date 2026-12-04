@@ -73,7 +73,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-import pennylane as qp
+import pennylane2 as qp
 
 # --------------------------------------------- config ---------------------------------------------
 

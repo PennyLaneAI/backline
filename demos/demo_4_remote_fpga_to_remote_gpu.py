@@ -17,7 +17,7 @@ the board carries, ERNIC or NVIDIA's Holoscan Sensor Bridge.
 
 ``qec_code="steane"`` means the stabilizer measurements and the decode are inserted by the compiler.
 """
-import pennylane as qp
+import pennylane2 as qp
 
 from placement import REMOTE_VPK_CTRL, REMOTE_VPK_GPU_COPROC
 

@@ -16,7 +16,7 @@ software, so what this demo establishes is that the path works, not what it cost
 As in demo 1, ``qec_code="steane"`` means the stabilizer measurements and the decode are inserted
 by the compiler and do not appear below.
 """
-import pennylane as qp
+import pennylane2 as qp
 
 from placement import LOCAL_COPROC, LOCAL_CTRL, STEANE_CPU_DECODER_LIB_PATH
 

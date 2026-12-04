@@ -21,8 +21,8 @@ The code and the circuit follow https://pennylane.ai/demos/tutorial_qldpc_codes
 """
 
 import numpy as np
-import pennylane as qp
-from pennylane.backline import css_bp_decoder
+import pennylane2 as qp
+from pennylane2.backline import css_bp_decoder
 
 from codes import AUX, Hx, Hz, LX, LZ, N, TAU
 from placement import REMOTE_CPU_CTRL, REMOTE_GPU_COPROC

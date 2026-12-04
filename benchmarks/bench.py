@@ -33,7 +33,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-import pennylane as qp
+import pennylane2 as qp
 from catalyst import qjit
 from catalyst.executor import Executor
 
@@ -315,7 +315,7 @@ def _build_qldpc(platform):
     symbol name is only known after compiling. The library lands in a temporary directory and is
     deployed to the coprocessor host alongside the rest of that node's stack.
     """
-    from pennylane.backline import (
+    from pennylane2.backline import (
         css_bp_decoder,
     )  # pylint: disable=import-outside-toplevel
 
@@ -379,7 +379,7 @@ class Run:
 RTT_SAMPLES_RESERVE = 3_000_000
 
 # A config reaches the backend through a fixed 256-byte string operand (STR_OPERAND_BYTES in
-# pennylane.backline.runtime.operands). One byte is reserved for the NUL terminator.
+# pennylane2.backline.runtime.operands). One byte is reserved for the NUL terminator.
 CFG_MAX = 255
 
 
