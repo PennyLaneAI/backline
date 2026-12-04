@@ -53,3 +53,4 @@ reproduction instructions.
 | [`data-appendix/`](data-appendix/) | the appendix inputs: ten `hw-for-loop` traces, `b2b` and `random-delayed` |
 | [`data-runs/20261030/`](data-runs/20261030/) | HSB vs ERNIC on the threadripper: CPU and GPU echo, `sw-for-loop` and `hw-for-loop` |
 | [`data-runs/20261105/`](data-runs/20261105/) | HSB vs ERNIC on a GH200: CPU and GPU echo, `sw-for-loop` and `hw-for-loop` |
+| [`data-runs/20261203/`](data-runs/20261203/) | HSB at 320 MHz on a GH200 and an AMD EPYC with an MI210: CPU and GPU echo, BL16 and CUQR, FEC off and RS-FEC, `sw-for-loop` and `hw-for-loop` |
