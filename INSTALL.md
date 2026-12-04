@@ -206,7 +206,7 @@ git clone --branch v0.1.0b2 https://github.com/PennyLaneAI/backline.git ~/backli
 Check the Python installation:
 
 ```bash
-python -c "import pennylane as qp; print(qp.__version__, qp.Controller, qp.Backline)"
+python -c "import pennylane2 as qp; print(qp.__version__, qp.Controller, qp.Backline)"
 ```
 
 On Linux, run demo 1:
