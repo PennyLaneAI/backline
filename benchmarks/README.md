@@ -125,6 +125,39 @@ Under the pacer, the engine compares the first 16 bytes of each reply. In a CUQR
 the header, so `compare_errors=0` means every reply came back with status 0 and the right length.
 The correction itself is not checked.
 
+## One-way stream
+
+With the HSB bitstream loaded, [`stream.py`](stream.py) sends data from the board's generator
+to a ring buffer on the server. Run it at full rate until Ctrl-C, or set a rate and duration:
+
+```bash
+./stream.py
+./stream.py --seconds 60 --gbps 40 --frame-kib 16 --slots 1024
+```
+
+Open another terminal to watch the received data with [`stream_view.py`](stream_view.py):
+
+```bash
+scp stream_view.py <server>: && ssh -t <server> python3 stream_view.py
+```
+
+The viewer runs on the server and shows counts, a histogram and recent samples. The server's
+CPU coprocessor calls Catalyst's `stream_monitor` for each frame to update these in shared
+memory. When you stop the stream, the coprocessor log reports received and lost frames.
+
+The default data is a 16-bit counter, so the plot shows a ramp. For pseudo-random data, pass
+`--pattern prbs`. The viewer's `--channels N` option reads the samples as N interleaved channels.
+For example, this sends at 20 Gb/s and displays four channels:
+
+```bash
+./stream.py --pattern prbs --gbps 20
+ssh -t <server> python3 stream_view.py --channels 4
+```
+
+Each frame occupies one ring slot and ends with an RDMA write with immediate. The server
+uses the PSN in those packets to count received and lost frames. Packets default to 8 pages (1 KB),
+which fits a 1024 B RoCE path MTU with a netdev MTU of 1500.
+
 ## Sweeping
 
 [`../scripts/sweep-bench.sh`](../scripts/sweep-bench.sh) runs every cell and collects the CSVs. Run
