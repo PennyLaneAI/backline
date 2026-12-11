@@ -91,7 +91,7 @@ with low-latency execution.
 ## Installation
 
 Backline requires a recent version of PennyLane, Catalyst, and Lightning. We
-recommend installing version `v2.0.0b1` for [PennyLane](https://github.com/PennyLaneAI/pennylane/tree/v2.0.0b1), `v0.46.0b3` for [Lightning](https://github.com/PennyLaneAI/pennylane-lightning/tree/v0.46.0b3), and `v0.16.0b3` for [Catalyst](https://github.com/PennyLaneAI/catalyst/tree/v0.16.0b3) (either from source or using pre-built wheels for local demos).
+recommend installing version `v2.0.0b1` for [PennyLane](https://github.com/PennyLaneAI/pennylane/tree/v2.0.0b1), `v0.46.0b3` for [Lightning](https://github.com/PennyLaneAI/pennylane-lightning/tree/v0.46.0b3), and `v0.16.0b3` for [Catalyst](https://github.com/PennyLaneAI/catalyst/tree/v0.16.0b3). Catalyst must be built from source, because its release wheels do not include the transport runtime.
 
 To install Backline, please see [`INSTALL.md`](INSTALL.md) for instructions and requirements. Note
 that due to the wide range of system, network, and hardware configurations you can use Backline
