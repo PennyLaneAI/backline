@@ -130,8 +130,8 @@ Create and activate a virtual environment, then install the release wheels:
 ```bash
 python3 -m venv ~/backline-venv
 source ~/backline-venv/bin/activate
-pip install pennylane-catalyst==0.16.0b3 \
-    -f https://github.com/PennyLaneAI/pennylane/releases/expanded_assets/v0.46.0b3 \
+pip install pennylane2==2.0.0b1 pennylane-catalyst==0.16.0b3 pennylane-lightning==0.46.0b3 \
+    -f https://github.com/PennyLaneAI/pennylane/releases/expanded_assets/v2.0.0b1 \
     -f https://github.com/PennyLaneAI/pennylane-lightning/releases/expanded_assets/v0.46.0b3 \
     -f https://github.com/PennyLaneAI/catalyst/releases/expanded_assets/v0.16.0b3
 ```
