@@ -120,31 +120,15 @@ For an NVIDIA card, install `hip-dev` and CUDA 12.8 or newer, and put both `/opt
 
 ### 1.3. Catalyst and PennyLane
 
-Demo 1 can use either [pre-built wheels](#131-from-wheel) or a
-[source build](#132-from-source). All remaining demos require building from source.
-
-#### 1.3.1. From wheel
-
-Create and activate a virtual environment, then install the release wheels:
-
-```bash
-python3 -m venv ~/backline-venv
-source ~/backline-venv/bin/activate
-pip install pennylane-catalyst==0.16.0b2 \
-    -f https://github.com/PennyLaneAI/pennylane/releases/expanded_assets/v0.46.0b2 \
-    -f https://github.com/PennyLaneAI/pennylane-lightning/releases/expanded_assets/v0.46.0b2 \
-    -f https://github.com/PennyLaneAI/catalyst/releases/expanded_assets/v0.16.0b2
-```
-
-Continue with the [backline checkout](#15-backline).
-
-#### 1.3.2. From source
+Backline requires Catalyst built from source. The Catalyst release wheels do not include the
+transport runtime, which the build below enables with `ENABLE_TRANSPORT=ON`. Follow these
+instructions to build Catalyst before running the demos.
 
 Clone Catalyst:
 
 ```bash
 export CATALYST_ROOT=~/catalyst          # your own path
-git clone --branch v0.16.0b2 --recurse-submodules --shallow-submodules \
+git clone --branch v0.16.0b3 --recurse-submodules --shallow-submodules \
     https://github.com/PennyLaneAI/catalyst.git "$CATALYST_ROOT"
 ```
 
@@ -198,7 +182,7 @@ Without it, those demos stop with
 ### 1.5. backline
 
 ```bash
-git clone --branch v0.1.0b2 https://github.com/PennyLaneAI/backline.git ~/backline
+git clone --branch v0.1.0b3 https://github.com/PennyLaneAI/backline.git ~/backline
 ```
 
 ### 1.6. Check the local installation (tier 1)
