@@ -47,9 +47,9 @@ Use these versions for the software and board images:
 
 | Repository | Version |
 |---|---|
-| [catalyst](https://github.com/PennyLaneAI/catalyst) | `v0.16.0b2` |
-| [backline](https://github.com/PennyLaneAI/backline) | `v0.1.0b2` |
-| [backline-vpk120](https://github.com/PennyLaneAI/backline-vpk120) | `v0.2.0` |
+| [catalyst](https://github.com/PennyLaneAI/catalyst) | `v0.16.0b3` |
+| [backline](https://github.com/PennyLaneAI/backline) | `v0.1.0b3` |
+| [backline-vpk120](https://github.com/PennyLaneAI/backline-vpk120) | `v0.3.0` |
 
 Board images and provisioning live in `backline-vpk120`.
 [`INSTALL_FPGA.md`](INSTALL_FPGA.md) covers booting and checking each image.
@@ -94,7 +94,7 @@ Build Catalyst from source at the version above, with the transport and executor
 
 ```bash
 export CATALYST_ROOT=~/catalyst
-git clone --branch v0.16.0b2 --recurse-submodules --shallow-submodules \
+git clone --branch v0.16.0b3 --recurse-submodules --shallow-submodules \
     https://github.com/PennyLaneAI/catalyst.git "$CATALYST_ROOT"
 ```
 
@@ -122,7 +122,7 @@ through `CATALYST=`, while the demos and benchmarks use `CATALYST_ROOT`.
 #### 1.3.1. Clone backline
 
 ```bash
-git clone --branch v0.1.0b2 https://github.com/PennyLaneAI/backline.git ~/backline
+git clone --branch v0.1.0b3 https://github.com/PennyLaneAI/backline.git ~/backline
 ```
 
 #### 1.3.2. Set the build paths and SSH destinations
